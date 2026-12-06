@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G1168: Fresco Commutator — Renaissance Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar" aria-label="Fresco Commutator HUD">
+      <div class="brand">
+        <div class="dome-emblem" aria-hidden="true">☀</div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>FRESCO COMMUTATOR</h1>
+            <span class="level-badge" id="levelBadge">LVL 1 / 2</span>
+          </div>
+          <span class="subtitle" id="levelSubtitle">Dome Scaffold — Beginner</span>
+        </div>
+      </div>
+
+      <div class="telemetry-group">
+        <div class="stat-pill">
+          <span class="stat-label">CURRENT</span>
+          <div class="mini-bar"><div class="mini-fill" id="currentFill"></div></div>
+          <span class="stat-value" id="hudCurrent">100%</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">PLASTER</span>
+          <div class="mini-bar"><div class="mini-fill plaster-fill" id="plasterFill"></div></div>
+          <span class="stat-value" id="hudPlaster">0%</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">CRYSTAL</span>
+          <span class="stat-value" id="hudCrystal">CENTER</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">SCORE</span>
+          <span class="stat-value" id="hudScore">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">BEST</span>
+          <span class="stat-value" id="hudBest">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">TIMER</span>
+          <span class="stat-value" id="hudTimer">00:45</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">COMBO</span>
+          <span class="stat-value" id="hudCombo">x1</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="soundBtn" class="btn-fresco" type="button">Sound: ON</button>
+        <button id="pauseBtn" class="btn-fresco" type="button">Pause</button>
+        <button id="levelsBtn" class="btn-fresco" type="button">Levels</button>
+        <button id="restartBtn" class="btn-fresco" type="button">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-container">
+      <div class="canvas-frame">
+        <canvas id="gameCanvas" width="960" height="560" tabindex="0" aria-label="Fresco Commutator Canvas"></canvas>
+      </div>
+
+      <section id="menuOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+        <div class="card">
+          <h2 id="menuTitle">FRESCO COMMUTATOR</h2>
+          <p class="desc">Control plaster-mosaic commutator switches inside a Renaissance dome scaffold. Keep direct current flowing to spinning rotors while balancing the fragile crystal on a tilting beam.</p>
+          <ul class="instructions">
+            <li><strong>Flip Switches:</strong> Click mosaic switches or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd>.</li>
+            <li><strong>Balance Crystal:</strong> Press <kbd>A</kbd>/<kbd>D</kbd> or <kbd>←</kbd>/<kbd>→</kbd> to tilt the beam.</li>
+            <li><strong>Goal:</strong> Keep current flowing and crystal centered before plaster dries!</li>
+          </ul>
+          <div class="actions">
+            <button id="playBtn" class="btn-fresco btn-primary" type="button">Play</button>
+            <button id="menuLevelsBtn" class="btn-fresco" type="button">Select Level</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="levelSelectOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="levelsTitle">
+        <div class="card">
+          <h2 id="levelsTitle">SELECT SCAFFOLD</h2>
+          <p class="desc">Choose a Renaissance dome stage.</p>
+          <div class="level-grid">
+            <button id="selectLvl1Btn" class="level-card" type="button">
+              <strong>Level 1: Dome Scaffold (Beginner)</strong>
+              <span>3 Mosaic Switches &bull; 1 Rotor &bull; Calm Balance</span>
+            </button>
+            <button id="selectLvl2Btn" class="level-card" type="button">
+              <strong>Level 2: Vaulted Finale (Advanced)</strong>
+              <span>4 Mosaic Switches &bull; 2 Rotors &bull; Active Plaster &amp; Beam</span>
+            </button>
+          </div>
+          <div class="actions">
+            <button id="closeLevelsBtn" class="btn-fresco" type="button">Back</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="pauseOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+        <div class="card">
+          <h2 id="pauseTitle">SCAFFOLD PAUSED</h2>
+          <p class="desc">Operations suspended. Resume when ready.</p>
+          <div class="actions">
+            <button id="resumeBtn" class="btn-fresco btn-primary" type="button">Resume</button>
+            <button id="pauseRestartBtn" class="btn-fresco" type="button">Restart</button>
+            <button id="pauseMenuBtn" class="btn-fresco" type="button">Main Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="resultOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+        <div id="resultCard" class="card">
+          <h2 id="resultTitle">FRESCO COMPLETED!</h2>
+          <p id="resultBody">Direct current held steady across the dome.</p>
+          <div class="actions">
+            <button id="nextLevelBtn" class="btn-fresco btn-primary hidden" type="button">Next Level</button>
+            <button id="retryBtn" class="btn-fresco" type="button">Replay</button>
+            <button id="resultMenuBtn" class="btn-fresco" type="button">Main Menu</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
